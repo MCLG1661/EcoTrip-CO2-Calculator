@@ -22,6 +22,10 @@ O projeto combina **desenvolvimento Front-end, JavaScript, visualização de dad
 e sustentabilidade**, utilizando o GitHub Copilot como ferramenta de apoio ao
 desenvolvimento.
 
+### English overview
+
+A web calculator that estimates and compares travel-related CO₂ emissions across different transport modes using the distance entered by the user.
+
 ---
 
 ## 🎯 Objetivo
