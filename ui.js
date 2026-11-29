@@ -118,43 +118,43 @@ class UIManager {
     
     // Exibe créditos de carbono
     displayCarbonCredits(emissions) {
+        const transport = this.selectedTransport;
+        if (!transport) {
+            this.carbonCreditsDiv.innerHTML = `
+                <h3><i class="fas fa-tree"></i> Compensação de Carbono</h3>
+                <p>Selecione um meio de transporte para ver a estimativa.</p>
+            `;
+            return;
+        }
+
         const calculator = new EmissionCalculator(CONFIG.emissionFactors);
-        const totalEmission = Math.min(...Object.values(emissions));
-        const credits = calculator.calculateCarbonCredits(totalEmission);
+        const totalEmission = emissions[transport];
+        const credits = totalEmission / 1000;
         const creditsValue = calculator.calculateCreditsValue(totalEmission, CONFIG.carbonCreditPrice);
-        
+
         this.carbonCreditsDiv.innerHTML = `
             <h3><i class="fas fa-tree"></i> Compensação de Carbono</h3>
-            <p>Para compensar a viagem com menor emissão (${totalEmission} kg CO₂):</p>
-            <div class="credits-value">${credits} toneladas de CO₂ equivalente</div>
+            <p>Emissão estimada para ${TransportNames[transport]}: ${totalEmission} kg CO₂.</p>
+            <div class="credits-value">${credits.toLocaleString('pt-BR', { maximumFractionDigits: 5 })} toneladas de CO₂ equivalente</div>
             <p>Valor estimado para compensação: <strong>R$ ${creditsValue.toLocaleString('pt-BR')}</strong></p>
-            <small>* Valor baseado no mercado de créditos de carbono</small>
+            <small>Estimativa demonstrativa baseada no preço por kg de CO₂ configurado no projeto.</small>
         `;
     }
-    
-    // Exibe recomendação
+
+    // Exibe a menor emissão estimada
     displayRecommendation(emissions, origin, destination) {
-        const sorted = Object.entries(emissions).sort((a, b) => a[1] - b[1]);
-        const best = sorted[0];
-        const worst = sorted[sorted.length - 1];
-        
-        const names = { bike: 'bicicleta', car: 'carro', bus: 'ônibus', plane: 'avião' };
-        
-        let message = '';
-        if (best[0] === 'bike') {
-            message = `🌟 Para a rota de ${origin} para ${destination}, a BICICLETA é a opção mais sustentável, emitindo ZERO CO₂! Além de não poluir, você ainda pratica exercícios físicos.`;
-        } else {
-            const savings = ((worst[1] - best[1]) / worst[1] * 100).toFixed(1);
-            message = `💡 Para viajar de ${origin} para ${destination}, o ${names[best[0]]} é a opção mais sustentável entre as disponíveis, emitindo apenas ${best[1]} kg CO₂. Isso representa uma economia de ${savings}% em comparação com o ${names[worst[0]]}!`;
-        }
-        
+        const [best] = Object.entries(emissions).sort((a, b) => a[1] - b[1]);
+        const [transport, emission] = best;
+
         this.recommendationDiv.innerHTML = `
-            <h3><i class="fas fa-lightbulb"></i> Recomendação EcoTrip</h3>
-            <p>${message}</p>
-            <small>🌍 Dica: Para viagens curtas, prefira bicicleta ou transporte público. Para longas distâncias, o ônibus tem menor impacto que o avião.</small>
+            <h3><i class="fas fa-lightbulb"></i> Menor emissão estimada</h3>
+            <p></p>
+            <small>A comparação utiliza fatores simplificados e não avalia a viabilidade do trajeto.</small>
         `;
+        this.recommendationDiv.querySelector('p').textContent =
+            `De ${origin} para ${destination}, o menor valor no modelo foi de ${TransportNames[transport]} (${emission} kg CO₂).`;
     }
-    
+
     // Cria gráfico de emissões
     createEmissionsChart(emissions) {
         const ctx = document.getElementById('emissionsChart').getContext('2d');

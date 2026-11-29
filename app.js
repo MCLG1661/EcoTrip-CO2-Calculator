@@ -13,24 +13,18 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentDistance = parseFloat(distanceInput.value) || 0;
     
     // Função para lidar com clique nos cards de transporte
-    const handleTransportClick = (type, cardElement) => {
-        if (uiManager.selectedTransport === type) {
-            uiManager.selectedTransport = null;
-            uiManager.updateSelectedCard(null);
-        } else {
-            uiManager.selectedTransport = type;
-            uiManager.updateSelectedCard(type);
-            
-            // Se já houver uma distância, calcula para o transporte selecionado
-            if (currentDistance > 0) {
-                const origin = originInput.value || 'Origem';
-                const destination = destinationInput.value || 'Destino';
-                const emissions = calculator.calculateAllEmissions(currentDistance);
-                uiManager.displayResults(emissions, currentDistance, origin, destination);
-            }
+    const handleTransportClick = (type) => {
+        uiManager.selectedTransport = uiManager.selectedTransport === type ? null : type;
+        uiManager.updateSelectedCard(uiManager.selectedTransport);
+
+        if (Number.isFinite(currentDistance) && currentDistance > 0) {
+            const origin = originInput.value.trim() || 'Origem';
+            const destination = destinationInput.value.trim() || 'Destino';
+            const emissions = calculator.calculateAllEmissions(currentDistance);
+            uiManager.displayResults(emissions, currentDistance, origin, destination);
         }
     };
-    
+
     // Função principal de cálculo
     const calculateImpact = () => {
         // Obtém valores
@@ -39,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let distance = parseFloat(distanceInput.value);
         
         // Valida distância
-        if (isNaN(distance) || distance <= 0) {
+        if (!Number.isFinite(distance) || distance <= 0) {
             alert('Por favor, insira uma distância válida (maior que zero).');
             return;
         }
