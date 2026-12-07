@@ -4,12 +4,12 @@
 
 ![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
 ![Chart.js](https://img.shields.io/badge/Chart.js-Data%20Visualization-FF6384?logo=chartdotjs&logoColor=white)
 ![GitHub Copilot](https://img.shields.io/badge/GitHub-Copilot-000000?logo=githubcopilot&logoColor=white)
 ![Sustainability](https://img.shields.io/badge/Focus-Sustainability-2E8B57)
 ![DIO](https://img.shields.io/badge/DIO-CI%26T%20Bootcamp-5A0FC8)
-![Status](https://img.shields.io/badge/Status-Concluído-brightgreen) 
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen) 
 
 O **EcoTrip** é uma aplicação web interativa desenvolvida para comparar as
 emissões estimadas de CO₂ associadas a diferentes meios de transporte em uma viagem.
