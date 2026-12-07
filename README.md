@@ -2,14 +2,14 @@
 
 *Calculadora de Impacto Ambiental para Viagens*
 
-![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
-![Chart.js](https://img.shields.io/badge/Chart.js-Data%20Visualization-FF6384?logo=chartdotjs&logoColor=white)
-![GitHub Copilot](https://img.shields.io/badge/GitHub-Copilot-000000?logo=githubcopilot&logoColor=white)
-![Sustainability](https://img.shields.io/badge/Focus-Sustainability-2E8B57)
-![DIO](https://img.shields.io/badge/DIO-CI%26T%20Bootcamp-5A0FC8)
-![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen) 
+![HTML5](docs/badges/badge-0bc2c10450e131229b3b.svg)
+![CSS3](docs/badges/badge-9ad50b3e5687fcfbd8de.svg)
+![JavaScript](docs/badges/badge-f5ec7f38cf3406e49842.svg)
+![Chart.js](docs/badges/badge-cd7024c53406fdc9ef27.svg)
+![GitHub Copilot](docs/badges/badge-ded2238e5b74333d2c3e.svg)
+![Sustainability](docs/badges/badge-4bf856e0847684bd164f.svg)
+![DIO](docs/badges/badge-e700ea762eaf7ae38222.svg)
+![Status](docs/badges/badge-f425255b8a6a09cd9372.svg) 
 
 O **EcoTrip** é uma aplicação web interativa desenvolvida para comparar as
 emissões estimadas de CO₂ associadas a diferentes meios de transporte em uma viagem.
